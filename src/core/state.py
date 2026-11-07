@@ -1,5 +1,6 @@
 from __future__ import annotations
 from typing import Annotated, Any
+# pyrefly: ignore [missing-import]
 from pydantic import BaseModel, ConfigDict, Field
 from langchain_core.messages import BaseMessage, HumanMessage
 from langgraph.graph.message import add_messages
@@ -18,7 +19,7 @@ from .schemas import (
 
 class State(BaseModel):
     """
-    Canonical shared state for the Anveshi AI multi-agent research workflow.
+    Canonical shared state for the Verity multi-agent research workflow.
     Stores both the LangGraph message log and all structured research artifacts.
     """
 
@@ -40,14 +41,6 @@ class State(BaseModel):
     step_count: int = Field(
         default=0,
         description="Safety counter to prevent infinite loops"
-    )
-    consecutive_errors: int = Field(
-        default=0,
-        description="Agent invocations that raised in a row; reset on any success"
-    )
-    last_error: str | None = Field(
-        default=None,
-        description="Message from the most recent agent failure, surfaced to the UI"
     )
 
     # === Workflow Control ===
@@ -119,7 +112,7 @@ class State(BaseModel):
     )
 
 
-def create_initial_state(user_input: str, max_verification_loops: int = 3) -> dict[str, Any]:
+def create_initial_state(user_input: str) -> dict[str, Any]:
     """
     Factory function to create the initial state dictionary for LangGraph.
     """
@@ -127,10 +120,8 @@ def create_initial_state(user_input: str, max_verification_loops: int = 3) -> di
         "messages": [HumanMessage(content=user_input)],
         "last_active_agent": "user",
         "step_count": 0,
-        "consecutive_errors": 0,
-        "last_error": None,
         "verification_loop_count": 0,
-        "max_verification_loops": max_verification_loops,
+        "max_verification_loops": 3,
         "needs_more_research": False,
         "research_question": None,
         "papers": [],
