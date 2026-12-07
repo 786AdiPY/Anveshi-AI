@@ -6,7 +6,7 @@
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)](https://www.python.org/)
 [![Supabase](https://img.shields.io/badge/Database-Supabase-3ECF8E.svg)](https://supabase.com/)
 
-**Anveshi AI** is an advanced multi-agent research platform designed to automate literature search, evidence extraction, contradiction detection, and report synthesis through coordinated specialized AI agents and human-AI collaboration.
+**Anveshi AI** is a multi-agent research platform designed to automate literature search, evidence extraction, contradiction detection, and report synthesis through coordinated specialized AI agents and human-AI collaboration.
 
 ---
 
